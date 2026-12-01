@@ -1,0 +1,208 @@
+{
+  "client/assets/icons/afiliado.svg": {
+    "file": "assets/afiliado-KsGut0WK.svg",
+    "src": "client/assets/icons/afiliado.svg"
+  },
+  "client/assets/icons/check.svg": {
+    "file": "assets/check-BYeViwWR.svg",
+    "src": "client/assets/icons/check.svg"
+  },
+  "client/assets/icons/clipboard-black.svg": {
+    "file": "assets/clipboard-black-BVCXZRP6.svg",
+    "src": "client/assets/icons/clipboard-black.svg"
+  },
+  "client/assets/icons/clock.svg": {
+    "file": "assets/clock-nCIc5M31.svg",
+    "src": "client/assets/icons/clock.svg"
+  },
+  "client/assets/icons/close-black.svg": {
+    "file": "assets/close-black-1aGCiLPk.svg",
+    "src": "client/assets/icons/close-black.svg"
+  },
+  "client/assets/icons/close.svg": {
+    "file": "assets/close-RnE3Lgqk.svg",
+    "src": "client/assets/icons/close.svg"
+  },
+  "client/assets/icons/cursor-click.svg": {
+    "file": "assets/cursor-click-DnLrkz_h.svg",
+    "src": "client/assets/icons/cursor-click.svg"
+  },
+  "client/assets/icons/fullscreen.svg": {
+    "file": "assets/fullscreen-SWx_fqiL.svg",
+    "src": "client/assets/icons/fullscreen.svg"
+  },
+  "client/assets/icons/reload.svg": {
+    "file": "assets/reload-CnBnJQQ6.svg",
+    "src": "client/assets/icons/reload.svg"
+  },
+  "client/assets/icons/share.svg": {
+    "file": "assets/share-CH_PKTdI.svg",
+    "src": "client/assets/icons/share.svg"
+  },
+  "client/assets/icons/support.svg": {
+    "file": "assets/support-DGkohBNA.svg",
+    "src": "client/assets/icons/support.svg"
+  },
+  "client/assets/icons/telegram.svg": {
+    "file": "assets/telegram-BjkiOCzL.svg",
+    "src": "client/assets/icons/telegram.svg"
+  },
+  "client/assets/icons/wallet-deposit.svg": {
+    "file": "assets/wallet-deposit-DbdoSeJB.svg",
+    "src": "client/assets/icons/wallet-deposit.svg"
+  },
+  "client/assets/icons/wallet-withdraw.svg": {
+    "file": "assets/wallet-withdraw-CDW8ZOhz.svg",
+    "src": "client/assets/icons/wallet-withdraw.svg"
+  },
+  "client/assets/images/404.png": {
+    "file": "assets/404-CqOktY-i.png",
+    "src": "client/assets/images/404.png"
+  },
+  "client/assets/images/HYPETECH-logo.png": {
+    "file": "assets/HYPETECH-logo-CMklVJR1.png",
+    "src": "client/assets/images/HYPETECH-logo.png"
+  },
+  "client/assets/images/aprovacao-imediata.webp": {
+    "file": "assets/aprovacao-imediata-xkj0HF02.webp",
+    "src": "client/assets/images/aprovacao-imediata.webp"
+  },
+  "client/assets/images/auth.png": {
+    "file": "assets/auth-Dvlg5Na8.png",
+    "src": "client/assets/images/auth.png"
+  },
+  "client/assets/images/evolution-logo.svg": {
+    "file": "assets/evolution-logo-BZjo57Gu.svg",
+    "src": "client/assets/images/evolution-logo.svg"
+  },
+  "client/assets/images/ezugi-logo.webp": {
+    "file": "assets/ezugi-logo-D1epVap1.webp",
+    "src": "client/assets/images/ezugi-logo.webp"
+  },
+  "client/assets/images/pgsoft-logo.svg": {
+    "file": "assets/pgsoft-logo-dMyLEq5h.svg",
+    "src": "client/assets/images/pgsoft-logo.svg"
+  },
+  "client/assets/images/pragmaticplay-logo.svg": {
+    "file": "assets/pragmaticplay-logo-YCSjeBgA.svg",
+    "src": "client/assets/images/pragmaticplay-logo.svg"
+  },
+  "client/assets/images/spribe-logo.avif": {
+    "file": "assets/spribe-logo-D6P3h_xm.avif",
+    "src": "client/assets/images/spribe-logo.avif"
+  },
+  "client/assets/images/trophy.webp": {
+    "file": "assets/trophy-k7kuguoC.webp",
+    "src": "client/assets/images/trophy.webp"
+  },
+  "client/assets/seals/BeGambleAware.svg": {
+    "file": "assets/BeGambleAware-BHyTMRYe.svg",
+    "src": "client/assets/seals/BeGambleAware.svg"
+  },
+  "client/assets/seals/adult.svg": {
+    "file": "assets/adult-D4BVoram.svg",
+    "src": "client/assets/seals/adult.svg"
+  },
+  "client/assets/seals/gambling.png": {
+    "file": "assets/gambling-xo0x-H2k.png",
+    "src": "client/assets/seals/gambling.png"
+  },
+  "client/assets/seals/ssl.svg": {
+    "file": "assets/ssl-C8pTR8s1.svg",
+    "src": "client/assets/seals/ssl.svg"
+  },
+  "client/global.css": {
+    "file": "assets/global-BZrXqGZq.css",
+    "src": "client/global.css",
+    "isEntry": true
+  },
+  "client/main.ts": {
+    "file": "assets/main-CAUXKE7_.js",
+    "name": "main",
+    "src": "client/main.ts",
+    "isEntry": true,
+    "dynamicImports": [
+      "lang/php_en.json",
+      "lang/php_es.json",
+      "lang/php_hi.json",
+      "lang/php_ko.json",
+      "lang/php_mn.json",
+      "lang/php_pt_BR.json"
+    ],
+    "css": [
+      "assets/main-CTu2kpWj.css"
+    ],
+    "assets": [
+      "assets/aprovacao-imediata-xkj0HF02.webp",
+      "assets/cursor-click-DnLrkz_h.svg",
+      "assets/close-RnE3Lgqk.svg",
+      "assets/BeGambleAware-BHyTMRYe.svg",
+      "assets/ssl-C8pTR8s1.svg",
+      "assets/adult-D4BVoram.svg",
+      "assets/gambling-xo0x-H2k.png",
+      "assets/telegram-BjkiOCzL.svg",
+      "assets/afiliado-KsGut0WK.svg",
+      "assets/support-DGkohBNA.svg",
+      "assets/trophy-k7kuguoC.webp",
+      "assets/pgsoft-logo-dMyLEq5h.svg",
+      "assets/evolution-logo-BZjo57Gu.svg",
+      "assets/pragmaticplay-logo-YCSjeBgA.svg",
+      "assets/ezugi-logo-D1epVap1.webp",
+      "assets/auth-Dvlg5Na8.png",
+      "assets/fullscreen-SWx_fqiL.svg",
+      "assets/clipboard-black-BVCXZRP6.svg",
+      "assets/share-CH_PKTdI.svg",
+      "assets/reload-CnBnJQQ6.svg",
+      "assets/wallet-deposit-DbdoSeJB.svg",
+      "assets/check-BYeViwWR.svg",
+      "assets/clock-nCIc5M31.svg",
+      "assets/wallet-withdraw-CDW8ZOhz.svg",
+      "assets/close-black-1aGCiLPk.svg",
+      "assets/404-CqOktY-i.png"
+    ]
+  },
+  "lang/php_en.json": {
+    "file": "assets/php_en-BftUtunY.js",
+    "name": "php_en",
+    "src": "lang/php_en.json",
+    "isDynamicEntry": true
+  },
+  "lang/php_es.json": {
+    "file": "assets/php_es-sANp8CnL.js",
+    "name": "php_es",
+    "src": "lang/php_es.json",
+    "isDynamicEntry": true
+  },
+  "lang/php_hi.json": {
+    "file": "assets/php_hi-gt2YNDyX.js",
+    "name": "php_hi",
+    "src": "lang/php_hi.json",
+    "isDynamicEntry": true
+  },
+  "lang/php_ko.json": {
+    "file": "assets/php_ko-CJ0fbOER.js",
+    "name": "php_ko",
+    "src": "lang/php_ko.json",
+    "isDynamicEntry": true
+  },
+  "lang/php_mn.json": {
+    "file": "assets/php_mn-BymWDN16.js",
+    "name": "php_mn",
+    "src": "lang/php_mn.json",
+    "isDynamicEntry": true
+  },
+  "lang/php_pt_BR.json": {
+    "file": "assets/php_pt_BR-C5pTaarS.js",
+    "name": "php_pt_BR",
+    "src": "lang/php_pt_BR.json",
+    "isDynamicEntry": true
+  },
+  "node_modules/primevue/resources/themes/aura-light-green/fonts/Inter-italic.var.woff2": {
+    "file": "assets/Inter-italic.var-DhD-tpjY.woff2",
+    "src": "node_modules/primevue/resources/themes/aura-light-green/fonts/Inter-italic.var.woff2"
+  },
+  "node_modules/primevue/resources/themes/aura-light-green/fonts/Inter-roman.var.woff2": {
+    "file": "assets/Inter-roman.var-C-r5W2Hj.woff2",
+    "src": "node_modules/primevue/resources/themes/aura-light-green/fonts/Inter-roman.var.woff2"
+  }
+}

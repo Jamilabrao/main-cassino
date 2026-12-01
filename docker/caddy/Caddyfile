@@ -1,0 +1,4 @@
+# Este arquivo e substituido pelo install.sh quando o HTTPS automatico e ativado.
+:80 {
+	respond "Rode ./install.sh para configurar os dominios." 200
+}

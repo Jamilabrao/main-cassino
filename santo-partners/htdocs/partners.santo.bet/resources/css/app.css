@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: 255 255 255;
+  @apply text-[14px] sm:text-[15px] uw:text-[16px];
+}
+
+html,
+body {
+  background-color: #212425;
+  color: #FFFFFF;
+  font-family: "Inter", Montserrat, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  margin: 0;
+  caret-color: rgb(var(--primary-color) / 100%);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  --tw-bg-opacity: 1;
+  background-color: #212425;
+  background-color: rgb(33 36 37/var(--tw-bg-opacity))
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  --tw-border-opacity: 1;
+  border: 2px solid #212425;
+  border-color: rgb(33 36 37/var(--tw-border-opacity));
+  --tw-bg-opacity: 1;
+  background-color: rgb(var(--primary-color) / 100%);
+  background-color: rgb(var(--primary-color, 255 255 255) / 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+a:hover {
+  text-decoration: underline;
+}
+a[role="button"],
+a:has(> button) {
+  text-decoration: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+details summary {
+  list-style: none;
+}
+
+.toggle-details {
+  @apply relative transition-transform group-open:rotate-90 shrink-0;
+  @apply after:bg-primary/80 after:absolute after:top-0 after:bottom-0 after:w-[2.5px] after:left-2/4 after:-translate-x-2/4;
+  @apply before:bg-primary/80 before:absolute before:left-0 before:right-0 before:h-[2.5px] before:top-2/4 before:-translate-y-2/4 group-open:before:opacity-0 group-open:before:transition-opacity;
+}

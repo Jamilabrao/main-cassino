@@ -1,0 +1,135 @@
+# Stack isolada da stacker: rede, volume e portas proprios.
+# Nao usa a rede stacker-gateway-main_default nem os volumes dela.
+name: santobet
+
+x-app-env: &app-env
+  DB_CONNECTION: mysql
+  DB_HOST: mysql
+  DB_PORT: "3306"
+  DB_DATABASE: ${MYSQL_DATABASE:-santobet}
+  DB_USERNAME: ${MYSQL_USER:-santobet}
+  DB_PASSWORD: ${MYSQL_PASSWORD:-santobet}
+
+services:
+  mysql:
+    image: mariadb:11.3
+    container_name: santobet-mysql
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-santobet_root}
+      MARIADB_DATABASE: ${MYSQL_DATABASE:-santobet}
+      MARIADB_USER: ${MYSQL_USER:-santobet}
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:-santobet}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max-allowed-packet=512M
+      - --innodb-buffer-pool-size=256M
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - santobet_mysql:/var/lib/mysql
+      - ./docker/mysql/schema.sql:/sql/schema.sql:ro
+      - ./docker/mysql/seed-catalog.sql:/sql/seed-catalog.sql:ro
+      - ./docker/mysql/seed-base.sql:/sql/seed-base.sql:ro
+      - ./docker/mysql/import.sh:/docker-entrypoint-initdb.d/01-import.sh:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 600s
+    networks:
+      - santobet
+
+  site:
+    build:
+      context: ./docker/php
+    image: santobet-php:8.2
+    container_name: santobet-site
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      <<: *app-env
+      APP_URL: ${SITE_URL:-http://localhost:8081}
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./santo/htdocs/santo.bet:/var/www/html
+    networks:
+      - santobet
+
+  backoffice:
+    image: santobet-php:8.2
+    container_name: santobet-backoffice
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      site:
+        condition: service_started
+    environment:
+      <<: *app-env
+      APP_URL: ${ADMIN_URL:-http://localhost:8082}
+    ports:
+      - "127.0.0.1:8082:80"
+    volumes:
+      - ./santo-backoffice/htdocs/backoffice.santo.bet:/var/www/html
+      - santobet_backoffice_vendor:/var/www/html/vendor
+    networks:
+      - santobet
+
+  partners:
+    image: santobet-php:8.2
+    container_name: santobet-partners
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      site:
+        condition: service_started
+    environment:
+      <<: *app-env
+      APP_URL: ${PARTNERS_URL:-http://localhost:8083}
+    ports:
+      - "127.0.0.1:8083:80"
+    volumes:
+      - ./santo-partners/htdocs/partners.santo.bet:/var/www/html
+    networks:
+      - santobet
+
+  caddy:
+    image: caddy:2
+    container_name: santobet-caddy
+    restart: unless-stopped
+    profiles:
+      - https
+    depends_on:
+      - site
+      - backoffice
+      - partners
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - santobet
+
+networks:
+  santobet:
+    name: santobet_net
+
+volumes:
+  santobet_mysql:
+    name: santobet_mysql
+  santobet_backoffice_vendor:
+    name: santobet_backoffice_vendor
+  caddy_data:
+    name: santobet_caddy_data
+  caddy_config:
+    name: santobet_caddy_config

@@ -1,0 +1,13 @@
+{
+    "enabled": false,
+    "server": "127.0.0.1:6081",
+    "cacheTagPrefix": "2915",
+    "cacheLifetime": "604800",
+    "excludes": [
+        "^\/admin\/"
+    ],
+    "excludedParams": [
+        "__SID",
+        "noCache"
+    ]
+}
