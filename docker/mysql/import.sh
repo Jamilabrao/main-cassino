@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-DB="${MARIADB_DATABASE:-santobet}"
+DB="${MARIADB_DATABASE:-casino}"
 
 existing="$(mariadb --protocol=socket -u root -p"${MARIADB_ROOT_PASSWORD}" -N -e "SHOW TABLES FROM \`${DB}\` LIKE 'users';" || true)"
 if [ -n "$existing" ]; then

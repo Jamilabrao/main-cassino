@@ -26,7 +26,7 @@ elif [ -n "${1:-}" ]; then
     exit 1
 fi
 
-if [ "$CONTINUE" -eq 0 ] && docker volume inspect santobet_mysql >/dev/null 2>&1; then
+if [ "$CONTINUE" -eq 0 ] && { docker volume inspect casino_mysql >/dev/null 2>&1 || docker volume inspect santobet_mysql >/dev/null 2>&1; }; then
     echo "Ja existe uma base neste servidor. O instalador nao apaga dados."
     echo "Para concluir uma instalacao interrompida, use: ./install.sh --continue"
     echo "Para atualizar uma instalacao pronta, use: ./update.sh"

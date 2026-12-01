@@ -1,25 +1,24 @@
-# Stack isolada da stacker: rede, volume e portas proprios.
-# Nao usa a rede stacker-gateway-main_default nem os volumes dela.
-name: santobet
+# Rede, volume e portas proprios desta instalacao.
+name: ${COMPOSE_PROJECT_NAME:-casino}
 
 x-app-env: &app-env
   DB_CONNECTION: mysql
   DB_HOST: mysql
   DB_PORT: "3306"
-  DB_DATABASE: ${MYSQL_DATABASE:-santobet}
-  DB_USERNAME: ${MYSQL_USER:-santobet}
-  DB_PASSWORD: ${MYSQL_PASSWORD:-santobet}
+  DB_DATABASE: ${MYSQL_DATABASE:-casino}
+  DB_USERNAME: ${MYSQL_USER:-casino}
+  DB_PASSWORD: ${MYSQL_PASSWORD:-casino}
 
 services:
   mysql:
     image: mariadb:11.3
-    container_name: santobet-mysql
+    container_name: ${MYSQL_CONTAINER:-casino-mysql}
     restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-santobet_root}
-      MARIADB_DATABASE: ${MYSQL_DATABASE:-santobet}
-      MARIADB_USER: ${MYSQL_USER:-santobet}
-      MARIADB_PASSWORD: ${MYSQL_PASSWORD:-santobet}
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-casino_root}
+      MARIADB_DATABASE: ${MYSQL_DATABASE:-casino}
+      MARIADB_USER: ${MYSQL_USER:-casino}
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:-casino}
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
@@ -28,7 +27,7 @@ services:
     ports:
       - "127.0.0.1:3307:3306"
     volumes:
-      - santobet_mysql:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
       - ./docker/mysql/schema.sql:/sql/schema.sql:ro
       - ./docker/mysql/seed-catalog.sql:/sql/seed-catalog.sql:ro
       - ./docker/mysql/seed-base.sql:/sql/seed-base.sql:ro
@@ -40,13 +39,13 @@ services:
       retries: 40
       start_period: 600s
     networks:
-      - santobet
+      - app
 
   site:
     build:
       context: ./docker/php
-    image: santobet-php:8.2
-    container_name: santobet-site
+    image: ${PHP_IMAGE:-casino-php:8.2}
+    container_name: ${SITE_CONTAINER:-casino-site}
     restart: unless-stopped
     depends_on:
       mysql:
@@ -59,11 +58,11 @@ services:
     volumes:
       - ./home:/var/www/html
     networks:
-      - santobet
+      - app
 
   backoffice:
-    image: santobet-php:8.2
-    container_name: santobet-backoffice
+    image: ${PHP_IMAGE:-casino-php:8.2}
+    container_name: ${ADMIN_CONTAINER:-casino-backoffice}
     restart: unless-stopped
     depends_on:
       mysql:
@@ -77,13 +76,13 @@ services:
       - "127.0.0.1:8082:80"
     volumes:
       - ./backoffice:/var/www/html
-      - santobet_backoffice_vendor:/var/www/html/vendor
+      - backoffice_vendor:/var/www/html/vendor
     networks:
-      - santobet
+      - app
 
   partners:
-    image: santobet-php:8.2
-    container_name: santobet-partners
+    image: ${PHP_IMAGE:-casino-php:8.2}
+    container_name: ${PARTNERS_CONTAINER:-casino-partners}
     restart: unless-stopped
     depends_on:
       mysql:
@@ -98,11 +97,11 @@ services:
     volumes:
       - ./partners:/var/www/html
     networks:
-      - santobet
+      - app
 
   caddy:
     image: caddy:2
-    container_name: santobet-caddy
+    container_name: ${CADDY_CONTAINER:-casino-caddy}
     restart: unless-stopped
     profiles:
       - https
@@ -118,18 +117,18 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     networks:
-      - santobet
+      - app
 
 networks:
-  santobet:
-    name: santobet_net
+  app:
+    name: ${NETWORK_NAME:-casino_net}
 
 volumes:
-  santobet_mysql:
-    name: santobet_mysql
-  santobet_backoffice_vendor:
-    name: santobet_backoffice_vendor
+  mysql_data:
+    name: ${MYSQL_VOLUME:-casino_mysql}
+  backoffice_vendor:
+    name: ${VENDOR_VOLUME:-casino_backoffice_vendor}
   caddy_data:
-    name: santobet_caddy_data
+    name: ${CADDY_DATA_VOLUME:-casino_caddy_data}
   caddy_config:
-    name: santobet_caddy_config
+    name: ${CADDY_CONFIG_VOLUME:-casino_caddy_config}
