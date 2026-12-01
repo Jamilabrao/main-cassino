@@ -188,9 +188,9 @@ PARTNERS_DOMAIN=${PARTNERS_DOMAIN}
 COMPOSE_PROFILES=${COMPOSE_PROFILES}
 EOF
 
-    write_laravel_env "$ROOT/santo/htdocs/santo.bet/.env" "$SITE_NAME" "$SITE_URL" "$SITE_APP_KEY"
-    write_laravel_env "$ROOT/santo-backoffice/htdocs/backoffice.santo.bet/.env" "${SITE_NAME} Admin" "$ADMIN_URL" "$ADMIN_APP_KEY"
-    write_laravel_env "$ROOT/santo-partners/htdocs/partners.santo.bet/.env" "${SITE_NAME} Afiliados" "$PARTNERS_URL" "$PARTNERS_APP_KEY"
+    write_laravel_env "$ROOT/home/.env" "$SITE_NAME" "$SITE_URL" "$SITE_APP_KEY"
+    write_laravel_env "$ROOT/backoffice/.env" "${SITE_NAME} Admin" "$ADMIN_URL" "$ADMIN_APP_KEY"
+    write_laravel_env "$ROOT/partners/.env" "${SITE_NAME} Afiliados" "$PARTNERS_URL" "$PARTNERS_APP_KEY"
 
     if [[ "$USE_HTTPS" =~ ^[sS]$ ]]; then
         cat > "$ROOT/docker/caddy/Caddyfile" <<EOF

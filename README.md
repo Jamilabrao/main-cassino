@@ -2,6 +2,8 @@
 
 Plataforma com site, painel administrativo e área de afiliados. Sobe com Docker.
 
+As pastas são `home` (site), `backoffice` (admin) e `partners` (afiliados).
+
 ## Instalar
 
 Em um servidor novo, com Docker e Docker Compose:

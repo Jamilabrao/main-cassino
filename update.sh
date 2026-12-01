@@ -7,6 +7,19 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 
+move_env_if_needed() {
+    local old="$1"
+    local new="$2"
+    if [ -f "$old" ] && [ ! -f "$new" ]; then
+        mkdir -p "$(dirname "$new")"
+        mv "$old" "$new"
+    fi
+}
+
+move_env_if_needed "$ROOT/santo/htdocs/santo.bet/.env" "$ROOT/home/.env"
+move_env_if_needed "$ROOT/santo-backoffice/htdocs/backoffice.santo.bet/.env" "$ROOT/backoffice/.env"
+move_env_if_needed "$ROOT/santo-partners/htdocs/partners.santo.bet/.env" "$ROOT/partners/.env"
+
 for arg in "$@"; do
     case "$arg" in
         *fresh*|*wipe*|*seed*|*down*|*volume*|*reset*)

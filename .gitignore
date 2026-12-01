@@ -1,10 +1,7 @@
 .env
 .install/
-santo/santo.sql
-santo/backups/
-santo-backoffice/backups/
-santo-partners/backups/
-santo/htdocs/santo.bet/database/seeders/initial_database_structure.sql
+backups/
+home/database/seeders/initial_database_structure.sql
 **/node_modules/
 **/vendor/
 **/.env

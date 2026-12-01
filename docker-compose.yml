@@ -57,7 +57,7 @@ services:
     ports:
       - "127.0.0.1:8081:80"
     volumes:
-      - ./santo/htdocs/santo.bet:/var/www/html
+      - ./home:/var/www/html
     networks:
       - santobet
 
@@ -76,7 +76,7 @@ services:
     ports:
       - "127.0.0.1:8082:80"
     volumes:
-      - ./santo-backoffice/htdocs/backoffice.santo.bet:/var/www/html
+      - ./backoffice:/var/www/html
       - santobet_backoffice_vendor:/var/www/html/vendor
     networks:
       - santobet
@@ -96,7 +96,7 @@ services:
     ports:
       - "127.0.0.1:8083:80"
     volumes:
-      - ./santo-partners/htdocs/partners.santo.bet:/var/www/html
+      - ./partners:/var/www/html
     networks:
       - santobet
 
