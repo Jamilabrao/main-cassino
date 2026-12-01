@@ -26,6 +26,15 @@ if ! command -v docker >/dev/null 2>&1 || ! docker compose version >/dev/null 2>
     exit 1
 fi
 
+if [ ! -f "$ROOT/VERSION" ]; then
+    echo "Arquivo VERSION nao encontrado."
+    exit 1
+fi
+
+VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
+PREVIOUS="$(tr -d '[:space:]' < "$ROOT/.install/version" 2>/dev/null || echo nenhuma)"
+echo "Versao instalada: ${PREVIOUS}"
+echo "Versao deste codigo: ${VERSION}"
 echo "Atualizando containers sem mexer no volume do banco..."
 docker compose up -d --build --no-recreate mysql
 docker compose up -d --build
@@ -51,4 +60,5 @@ compose_run backoffice php artisan view:clear || true
 compose_run partners php artisan view:clear || true
 compose_run backoffice php artisan filament:assets || true
 
-echo "Atualizacao concluida. Nenhum usuario, saldo ou historico foi apagado."
+printf '%s\n' "$VERSION" > "$ROOT/.install/version"
+echo "Atualizacao concluida na versao ${VERSION}. Nenhum usuario, saldo ou historico foi apagado."

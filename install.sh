@@ -289,9 +289,11 @@ docker compose exec -T backoffice php artisan view:clear || true
 docker compose exec -T partners php artisan view:clear || true
 
 date -u +"%Y-%m-%dT%H:%M:%SZ" > "$ROOT/.install/installed"
+VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
+printf '%s\n' "$VERSION" > "$ROOT/.install/version"
 
 echo
-echo "Instalacao concluida."
+echo "Instalacao concluida. Versao ${VERSION}."
 echo "Site: ${SITE_URL}"
 echo "Admin: ${ADMIN_URL:-$SITE_URL}/admin"
 echo "Afiliados: ${PARTNERS_URL:-$SITE_URL}/app"
